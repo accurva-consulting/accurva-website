@@ -2,7 +2,7 @@ export const siteConfig = {
   brandName: "Accurva Consulting Inc.",
   location: "Calgary, Alberta, Canada",
   // 暫用佔位電郵，Step 1.4 買好域名後修改此行即可
-  email: "hello@accurva.ca",
+  email: "support@accurva.ca",
   langs: {
     "zh-Hant": {
       nav: { solutions: "核心方案", scenarios: "應用場景", process: "合作流程", cta: "預約諮詢" },
