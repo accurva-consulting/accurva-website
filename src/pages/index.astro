@@ -96,7 +96,7 @@ const langs = ["zh-Hant", "zh-Hans", "en"] as const;
 
 	  <h1
             class="mx-auto max-w-none font-semibold tracking-tight text-[#1D1D1F] md:whitespace-nowrap"
-            style="font-size: clamp(1.35rem, 2.2vw, 2.1rem); line-height: 1.25;"
+            style="font-size: clamp(2.25rem, 4.2vw, 3.25rem); line-height: 1.15;"
           >
             {langs.map((l) => (
               <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].hero.title}</span>
