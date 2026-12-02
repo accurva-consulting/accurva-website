@@ -430,7 +430,7 @@ export const siteConfig = {
         tabs: [
           {
             num: "01",
-            label: "Warehouse & Materials",
+            label: "Inventory & Warehouse",
             tag: "B2B Logistics & Wholesale",
             title: "Faster inventory lookups, visual material checks & contractor alerts.",
             desc: "Digitizes and streamlines high-frequency warehouse and building-material workflows—replacing manual bin hunting, visual guesswork on similar SKUs, and manual contractor quote/stock notifications.",
@@ -454,7 +454,7 @@ export const siteConfig = {
           },
           {
             num: "02",
-            label: "Salons Bookings",
+            label: "Booking & Scheduling",
             tag: "Dynamic Scheduling",
             title: "Streamlined appointment booking & same-day delay updates.",
             desc: "Supports WhatsApp/Telegram booking slot matching and SMS confirmations, while helping stylists notify affected clients and update schedules during same-day delays.",
