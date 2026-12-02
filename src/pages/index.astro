@@ -34,6 +34,7 @@ const tabIndices = [0, 1, 2, 3];
   </head>
 
   <body class="bg-white text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15">
+    <!-- Sticky Frosted-Glass Header -->
     <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#" class="flex items-center gap-2.5 group">
@@ -45,6 +46,7 @@ const tabIndices = [0, 1, 2, 3];
           </span>
         </a>
 
+        <!-- Desktop Nav -->
         <nav class="hidden items-center gap-7 text-sm font-medium text-[#6E6E73] md:flex">
           <a href="#solutions" class="transition hover:text-[#1D1D1F]">
             {langs.map((l) => (
@@ -63,6 +65,7 @@ const tabIndices = [0, 1, 2, 3];
           </a>
         </nav>
 
+        <!-- Actions: Trilingual Pill + CTA -->
         <div class="flex items-center gap-3">
           <div class="flex items-center rounded-full border border-black/10 bg-[#F5F5F7] p-0.5 text-xs font-medium">
             <button data-set-lang="zh-Hant" class="lang-pill cursor-pointer rounded-full bg-white px-2.5 py-1 text-[#1D1D1F] shadow-xs transition">
@@ -90,7 +93,7 @@ const tabIndices = [0, 1, 2, 3];
 
     <main>
       <!-- Hero Section -->
-      <section class="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center md:pt-32 md:pb-28">
+      <section class="mx-auto max-w-5xl px-6 pt-24 pb-20 text-center md:pt-32 md:pb-28">
         <div class="reveal inline-flex items-center rounded-full border border-black/8 bg-[#F5F5F7] px-4 py-1.5 text-xs font-medium text-[#6E6E73]">
           {langs.map((l) => (
             <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].hero.badge}</span>
@@ -98,8 +101,8 @@ const tabIndices = [0, 1, 2, 3];
         </div>
 
         <h1
-          style="font-size: clamp(1.35rem, 2.3vw, 2.2rem); line-height: 1.25;"
-          class="reveal mx-auto mt-7 max-w-none font-semibold tracking-tight text-[#1D1D1F] md:whitespace-nowrap"
+          class="reveal mx-auto mt-7 max-w-none font-semibold tracking-tight text-[#1D1D1F]"
+          style="font-size: clamp(2.25rem, 3.8vw, 3rem); line-height: 1.15;"
         >
           {langs.map((l) => (
             <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].hero.title}</span>

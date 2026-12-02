@@ -7,7 +7,7 @@ export const siteConfig = {
       nav: { solutions: "核心方案", scenarios: "四大產業", process: "合作流程", cta: "聯絡評估" },
       hero: {
         badge: "Calgary · 企業營運系統與 AI 自動化",
-        title: "先建穩固系統，再疊加務實 AI。",
+        title: "更輕量的系統，更省時的營運。",
         desc: "Accurva 專為 Calgary 中小企業打造現代化網站門面、中英雙語 AI 助理與日常行政自動化——無需自建內部 IT 部門，亦無需複雜的企業級架構，助您以最低成本全面提升營運效率。",
         primaryCta: "聯絡了解詳情",
         secondaryCta: "瀏覽核心方案",
@@ -120,7 +120,7 @@ export const siteConfig = {
       nav: { solutions: "核心方案", scenarios: "四大产业", process: "合作流程", cta: "联络评估" },
       hero: {
         badge: "Calgary · 企业运营系统与 AI 自动化",
-        title: "先建稳固系统，再叠加务实 AI。",
+        title: "更轻量的系统，更省时的运营。",
         desc: "Accurva 专为 Calgary 中小企业打造现代化网站门面、中英双语 AI 助理与日常行政自动化——无需自建内部 IT 部门，亦无需复杂的企业级架构，助您以最低成本全面提升运营效率。",
         primaryCta: "联络了解详情",
         secondaryCta: "浏览核心方案",
@@ -233,7 +233,7 @@ export const siteConfig = {
       nav: { solutions: "Solutions", scenarios: "4 Industries", process: "Process", cta: "Contact" },
       hero: {
         badge: "Calgary · Business Systems & AI Automation",
-        title: "Reliable systems first, practical AI second.",
+        title: "Leaner Systems. Smarter Operations.",
         desc: "Accurva builds modern websites, bilingual AI assistants, and everyday workflow automation for Calgary SMBs—without requiring an internal IT department or heavy enterprise overhead.",
         primaryCta: "Get in Touch",
         secondaryCta: "Explore Solutions",
