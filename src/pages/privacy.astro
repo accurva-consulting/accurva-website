@@ -128,8 +128,14 @@ const content = {
 
     <script is:inline>
       const langPills = document.querySelectorAll("[data-set-lang]");
+      const validLangs = ["zh-Hant", "zh-Hans", "en"];
+
       function setLanguage(lang) {
+        if (!validLangs.includes(lang)) return;
         document.documentElement.lang = lang;
+        try {
+          localStorage.setItem("accurva-lang", lang);
+        } catch (_) {}
         document.querySelectorAll("[data-lang]").forEach((el) => {
           el.classList.toggle("hidden", el.getAttribute("data-lang") !== lang);
         });
@@ -141,9 +147,17 @@ const content = {
           btn.classList.toggle("text-[#6E6E73]", !isActive);
         });
       }
+
       langPills.forEach((btn) => {
         btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-set-lang")));
       });
+
+      try {
+        const savedLang = localStorage.getItem("accurva-lang");
+        if (savedLang && validLangs.includes(savedLang)) {
+          setLanguage(savedLang);
+        }
+      } catch (_) {}
     </script>
   </body>
 </html>
