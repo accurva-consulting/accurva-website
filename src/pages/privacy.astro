@@ -1,0 +1,149 @@
+---
+import "../styles/global.css";
+import { siteConfig } from "../config/site";
+
+const langs = ["zh-Hant", "zh-Hans", "en"] as const;
+
+const content = {
+  "zh-Hant": {
+    back: "← 返回首頁",
+    title: "私隱政策與 AI 使用披露",
+    updated: "最後更新日期：2026-12-02",
+    sections: [
+      {
+        heading: "1. 收集的個人資料與用途",
+        body: "當您透過電郵或通訊工具聯絡 Accurva Consulting Inc. 時，我們僅收集您主動提供的商業聯絡資料（例如姓名、公司名稱、電郵地址及查詢內容），用途僅限於回覆查詢、評估營運系統需求及提供相關顧問服務。我們絕不出售或出租您的個人資料。",
+      },
+      {
+        heading: "2. AI 輔助處理披露",
+        body: "為提升回覆效率，本網站及相關業務查詢的初步整理或回覆草稿可能涉及人工智能（AI）輔助處理。所有涉及報價、合約、系統改動或敏感資料的決定，均由人工審閱及確認。",
+      },
+      {
+        heading: "3. 加拿大境外服務供應商與資料傳輸（Alberta PIPA 通知）",
+        body: "依據加拿大亞伯達省《個人資料保護法》（Alberta PIPA），我們特此通知：為維持穩定網站託管、企業電郵通訊及 AI 輔助處理，我們使用位於加拿大境外的第三方雲端服務供應商（主要位於美國及全球雲端節點，例如 Cloudflare、Zoho 及雲端 AI API 供應商）。您的查詢資料可能會傳輸至加拿大境外伺服器進行儲存或處理，並受當地法律管轄。",
+      },
+      {
+        heading: "4. 私隱查詢與聯絡方式",
+        body: "如您對本公司的個人資料處理政策、境外服務供應商詳情，或查閱／更正個人資料有任何疑問，請聯絡本公司私隱事務負責人（創辦人）：support@accurva.ca。",
+      },
+    ],
+  },
+  "zh-Hans": {
+    back: "← 返回首页",
+    title: "隐私政策与 AI 使用披露",
+    updated: "最后更新日期：2026-12-02",
+    sections: [
+      {
+        heading: "1. 收集的个人资料与用途",
+        body: "当您透过电邮或通讯工具联络 Accurva Consulting Inc. 时，我们仅收集您主动提供的商业联络资料（例如姓名、公司名称、电邮地址及查询内容），用途仅限于回复查询、评估运营系统需求及提供相关顾问服务。我们绝不出售或出租您的个人资料。",
+      },
+      {
+        heading: "2. AI 辅助处理披露",
+        body: "为提升回复效率，本网站及相关业务查询的初步整理或回复草稿可能涉及人工智能（AI）辅助处理。所有涉及报价、合约、系统改动或敏感资料的决定，均由人工审阅及确认。",
+      },
+      {
+        heading: "3. 加拿大境外服务供应商与资料传输（Alberta PIPA 通知）",
+        body: "依据加拿大艾伯塔省《个人资料保护法》（Alberta PIPA），我们特此通知：为维持稳定网站托管、企业电邮通讯及 AI 辅助处理，我们使用位于加拿大境外的第三方云端服务供应商（主要位于美国及全球云端节点，例如 Cloudflare、Zoho 及云端 AI API 供应商）。您的查询资料可能会传输至加拿大境外服务器进行储存或处理，并受当地法律管辖。",
+      },
+      {
+        heading: "4. 隐私查询与联络方式",
+        body: "如您对本公司的个人资料处理政策、境外服务供应商详情，或查阅／更正个人资料有任何疑问，请联络本公司隐私事务负责人（创始人）：support@accurva.ca。",
+      },
+    ],
+  },
+  en: {
+    back: "← Back to Home",
+    title: "Privacy Policy & AI Disclosure",
+    updated: "Last Updated: December 2, 2026",
+    sections: [
+      {
+        heading: "1. Personal Information Collected & Purpose",
+        body: "When you contact Accurva Consulting Inc. via email or messaging channels, we collect only the business contact information you voluntarily provide (such as your name, business name, email address, and inquiry details) solely to respond to inquiries, evaluate operational needs, and deliver consulting services. We never sell or rent your personal information.",
+      },
+      {
+        heading: "2. AI-Assisted Processing Disclosure",
+        body: "To improve response speed, initial inquiry triage or draft responses may involve artificial intelligence (AI) assistance. All decisions involving quotes, agreements, system changes, or sensitive business data are reviewed and confirmed by a human.",
+      },
+      {
+        heading: "3. Service Providers Outside Canada (Alberta PIPA Notice)",
+        body: "In accordance with Alberta's Personal Information Protection Act (PIPA), please be advised that to provide reliable website hosting, business email, and AI-assisted workflows, we use third-party cloud service providers located outside Canada (primarily in the United States and global edge networks, such as Cloudflare, Zoho, and cloud AI API providers). Inquiry data may be transferred to, stored, or processed on servers outside Canada and may be subject to the laws of those jurisdictions.",
+      },
+      {
+        heading: "4. Privacy Contact",
+        body: "If you have questions about our privacy practices, our use of service providers outside Canada, or wish to request access to or correction of your personal information, please contact our Privacy Officer (Founder) at support@accurva.ca.",
+      },
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="zh-Hant" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy | {siteConfig.brandName}</title>
+    <meta name="description" content="Privacy Policy, AI Disclosure, and Alberta PIPA Notice for Accurva Consulting Inc." />
+    <link rel="canonical" href="https://accurva.ca/privacy" />
+  </head>
+
+  <body class="bg-white text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15">
+    <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+        <a href="/" class="text-sm font-medium text-[#0071E3] transition hover:underline">
+          {langs.map((l) => (
+            <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{content[l].back}</span>
+          ))}
+        </a>
+
+        <div class="flex items-center rounded-full border border-black/10 bg-[#F5F5F7] p-0.5 text-xs font-medium">
+          <button data-set-lang="zh-Hant" class="lang-pill cursor-pointer rounded-full bg-white px-2.5 py-1 text-[#1D1D1F] shadow-xs transition">繁</button>
+          <button data-set-lang="zh-Hans" class="lang-pill cursor-pointer rounded-full px-2.5 py-1 text-[#6E6E73] transition hover:text-[#1D1D1F]">简</button>
+          <button data-set-lang="en" class="lang-pill cursor-pointer rounded-full px-2.5 py-1 text-[#6E6E73] transition hover:text-[#1D1D1F]">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+      {langs.map((l) => (
+        <article data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>
+          <h1 class="text-3xl font-semibold tracking-tight text-[#1D1D1F] md:text-4xl">{content[l].title}</h1>
+          <p class="mt-3 text-xs text-[#6E6E73]">{content[l].updated}</p>
+
+          <div class="mt-10 space-y-8">
+            {content[l].sections.map((sec) => (
+              <section class="border-t border-black/8 pt-6">
+                <h2 class="text-lg font-semibold text-[#1D1D1F]">{sec.heading}</h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#6E6E73] md:text-base">{sec.body}</p>
+              </section>
+            ))}
+          </div>
+        </article>
+      ))}
+    </main>
+
+    <footer class="border-t border-black/5 bg-[#F5F5F7] py-8 text-center text-xs text-[#6E6E73]">
+      <p>© 2026 {siteConfig.brandName} · {siteConfig.email}</p>
+    </footer>
+
+    <script is:inline>
+      const langPills = document.querySelectorAll("[data-set-lang]");
+      function setLanguage(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach((el) => {
+          el.classList.toggle("hidden", el.getAttribute("data-lang") !== lang);
+        });
+        langPills.forEach((btn) => {
+          const isActive = btn.getAttribute("data-set-lang") === lang;
+          btn.classList.toggle("bg-white", isActive);
+          btn.classList.toggle("text-[#1D1D1F]", isActive);
+          btn.classList.toggle("shadow-xs", isActive);
+          btn.classList.toggle("text-[#6E6E73]", !isActive);
+        });
+      }
+      langPills.forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-set-lang")));
+      });
+    </script>
+  </body>
+</html>

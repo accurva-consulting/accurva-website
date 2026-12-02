@@ -13,6 +13,40 @@ const featureIndices = [0, 1, 2];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{siteConfig.brandName} | Practical AI & Operations for Calgary SMBs</title>
+    <meta
+      name="description"
+      content="Accurva Consulting Inc. builds lean websites, bilingual AI assistants, and practical workflow automation for Calgary SMBs."
+    />
+    <link rel="canonical" href="https://accurva.ca/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: siteConfig.brandName,
+        url: "https://accurva.ca",
+        email: siteConfig.email,
+        description:
+          "Practical business systems, low-TCO trilingual websites, bilingual AI assistants, and workflow automation for SMBs in Calgary, Alberta.",
+        areaServed: {
+          "@type": "City",
+          name: "Calgary",
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: "Alberta",
+          },
+        },
+        availableLanguage: ["English", "Chinese"],
+        serviceType: [
+          "Warehouse & Building Materials Workflow Automation",
+          "Salon & Dynamic Appointment Scheduling Automation",
+          "SMB Admin Automation & Low-TCO Web Foundation",
+          "No-Cold-Call Inbound Lead Engine",
+        ],
+      })}
+    />
     <style>
       .reveal {
         opacity: 0;
@@ -214,13 +248,13 @@ const featureIndices = [0, 1, 2];
               <button
                 type="button"
                 data-tab-btn={idx}
-                class={`tab-btn cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition sm:text-sm ${
+                class={`tab-btn cursor-pointer rounded-full border px-5 py-2.5 text-xs font-medium transition sm:text-sm ${
                   idx === 0
-                    ? "bg-[#1D1D1F] text-white shadow-xs"
-                    : "border border-black/10 bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]"
+                    ? "bg-[#1D1D1F] border-[#1D1D1F] text-white shadow-xs"
+                    : "bg-[#F5F5F7] border-black/10 text-[#6E6E73] hover:text-[#1D1D1F]"
                 }`}
               >
-                <span class={`mr-1.5 font-semibold ${idx === 0 ? "text-white/75" : "text-[#6E6E73]"}`}>
+                <span class={`mr-1.5 font-semibold ${idx === 0 ? "text-white/75" : "text-current"}`}>
                   {siteConfig.langs["zh-Hant"].scenarios.tabs[idx].num}
                 </span>
                 {langs.map((l) => (
@@ -403,6 +437,18 @@ const featureIndices = [0, 1, 2];
               ))}
             </button>
           </div>
+
+          <p class="mt-6 text-xs text-[#6E6E73]">
+            {langs.map((l) => (
+              <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>
+                {siteConfig.langs[l].cta.disclosurePrefix}
+                <a href="/privacy" class="underline hover:text-[#1D1D1F]">
+                  {siteConfig.langs[l].cta.disclosureLink}
+                </a>
+                {siteConfig.langs[l].cta.disclosureSuffix}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
     </main>
@@ -419,6 +465,13 @@ const featureIndices = [0, 1, 2];
         </div>
         <div class="text-center sm:text-right">
           <p>{siteConfig.email}</p>
+          <p class="mt-1">
+            <a href="/privacy" class="underline hover:text-[#1D1D1F]">
+              {langs.map((l) => (
+                <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].footer.privacyLink}</span>
+              ))}
+            </a>
+          </p>
           <p class="mt-1">
             © 2026 {siteConfig.brandName}{" "}
             {langs.map((l) => (
@@ -455,13 +508,15 @@ const featureIndices = [0, 1, 2];
           const target = btn.getAttribute("data-tab-btn");
           tabBtns.forEach((b) => {
             const active = b.getAttribute("data-tab-btn") === target;
-            b.classList.toggle("bg-[#1D1D1F]", active);
-            b.classList.toggle("text-white", active);
-            b.classList.toggle("shadow-xs", active);
-            b.classList.toggle("border", !active);
-            b.classList.toggle("border-black/10", !active);
-            b.classList.toggle("bg-[#F5F5F7]", !active);
-            b.classList.toggle("text-[#6E6E73]", !active);
+            const numSpan = b.querySelector("span");
+
+            if (active) {
+              b.className = "tab-btn cursor-pointer rounded-full border px-5 py-2.5 text-xs font-medium transition sm:text-sm bg-[#1D1D1F] border-[#1D1D1F] text-white shadow-xs";
+              if (numSpan) numSpan.className = "mr-1.5 font-semibold text-white/75";
+            } else {
+              b.className = "tab-btn cursor-pointer rounded-full border px-5 py-2.5 text-xs font-medium transition sm:text-sm bg-[#F5F5F7] border-black/10 text-[#6E6E73] hover:text-[#1D1D1F]";
+              if (numSpan) numSpan.className = "mr-1.5 font-semibold text-current";
+            }
           });
           tabPanels.forEach((panel) => {
             panel.classList.toggle("hidden", panel.getAttribute("data-tab-panel") !== target);

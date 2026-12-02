@@ -56,7 +56,7 @@ export const siteConfig = {
         tabs: [
           {
             num: "01",
-            label: "貨倉與建材批發",
+            label: "庫存與倉儲管理",
             tag: "B2B 物流與批發",
             title: "加快點貨庫位查詢、相似建材辨識與建商通知。",
             desc: "針對貨倉與建築原材料批發的日常高頻場景，將人手翻查庫位、肉眼比對相似型號建材，以及逐一通知合作建築商報價與到貨變動的流程數字化與自動化。",
@@ -80,7 +80,7 @@ export const siteConfig = {
           },
           {
             num: "02",
-            label: "美容與預約服務",
+            label: "客戶預約與跟進",
             tag: "動態排期服務",
             title: "簡化對話預約排期與即日順延改期跟進。",
             desc: "支援 WhatsApp / Telegram 預約時段安排與 SMS 確認通知，並協助師傅在即日時間臨時調整時，快速通知受影響客戶及更新排程。",
@@ -128,7 +128,7 @@ export const siteConfig = {
           },
           {
             num: "04",
-            label: "免 Cold Call 客源引擎",
+            label: "主動客源捕捉系統",
             tag: "Inbound 獲客與量化",
             title: "建立主動吸客入口與前後成效追蹤。",
             desc: "協助抗拒 Cold Call 的中小企建立清晰對外吸客入口與查詢分流跟進，並以 Before / After 指標檢視效率與轉化成效。",
@@ -180,9 +180,13 @@ export const siteConfig = {
         emailBtn: "直接發送電郵",
         copyBtn: "複製電郵",
         copied: "已複製 ✓",
+        disclosurePrefix: "本網站查詢回覆可能涉及 AI 輔助及加拿大境外雲端服務處理，詳情請參閱",
+        disclosureLink: "私隱政策與披露",
+        disclosureSuffix: "。",
       },
       footer: {
         summary: "為加拿大 Calgary 中小企業提供務實、簡潔且可擴展的營運系統建置與 AI 自動化方案。",
+        privacyLink: "私隱政策",
         rights: "版權所有。",
       },
     },
@@ -239,7 +243,7 @@ export const siteConfig = {
         tabs: [
           {
             num: "01",
-            label: "货仓与建材批发",
+            label: "库存与仓储管理",
             tag: "B2B 物流与批发",
             title: "加快点货库位查询、相似建材辨识与建商通知。",
             desc: "针对货仓与建筑原材料批发的日常高频场景，将人手翻查库位、肉眼比对相似型号建材，以及逐一通知合作建筑商报价与到货变动的流程数字化与自动化。",
@@ -263,7 +267,7 @@ export const siteConfig = {
           },
           {
             num: "02",
-            label: "美容与预约服务",
+            label: "客户预约与跟进",
             tag: "动态排期服务",
             title: "简化对话预约排期与即日顺延改期跟进。",
             desc: "支持 WhatsApp / Telegram 预约时段安排与 SMS 确认通知，并协助师傅在即日时间临时调整时，快速通知受影响客户及更新排程。",
@@ -311,7 +315,7 @@ export const siteConfig = {
           },
           {
             num: "04",
-            label: "免 Cold Call 客源引擎",
+            label: "主动客源捕捉系统",
             tag: "Inbound 获客与量化",
             title: "建立主动吸客入口与前后成效追踪。",
             desc: "协助抗拒 Cold Call 的中小企业建立清晰对外吸客入口与查询分流跟进，并以 Before / After 指标检视效率与转化成效。",
@@ -363,9 +367,13 @@ export const siteConfig = {
         emailBtn: "直接发送电邮",
         copyBtn: "复制电邮",
         copied: "已复制 ✓",
+        disclosurePrefix: "本网站查询回复可能涉及 AI 辅助及加拿大境外云端服务处理，详情请参阅",
+        disclosureLink: "隐私政策与披露",
+        disclosureSuffix: "。",
       },
       footer: {
         summary: "为加拿大 Calgary 中小企业提供务实、简洁且可扩展的运营系统建置与 AI 自动化方案。",
+        privacyLink: "隐私政策",
         rights: "版权所有。",
       },
     },
@@ -446,7 +454,7 @@ export const siteConfig = {
           },
           {
             num: "02",
-            label: "Salons & Bookings",
+            label: "Salons Bookings",
             tag: "Dynamic Scheduling",
             title: "Streamlined appointment booking & same-day delay updates.",
             desc: "Supports WhatsApp/Telegram booking slot matching and SMS confirmations, while helping stylists notify affected clients and update schedules during same-day delays.",
@@ -546,9 +554,13 @@ export const siteConfig = {
         emailBtn: "Send Email",
         copyBtn: "Copy Email",
         copied: "Copied ✓",
+        disclosurePrefix: "Inquiries may involve AI-assisted triage and cloud processing outside Canada. See our ",
+        disclosureLink: "Privacy Policy & Disclosure",
+        disclosureSuffix: ".",
       },
       footer: {
         summary: "Practical, maintainable business systems and AI automation for SMBs in Calgary, Alberta.",
+        privacyLink: "Privacy Policy",
         rights: "All rights reserved.",
       },
     },
