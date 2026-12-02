@@ -34,7 +34,6 @@ const tabIndices = [0, 1, 2, 3];
   </head>
 
   <body class="bg-white text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15">
-    <!-- Sticky Frosted-Glass Header -->
     <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#" class="flex items-center gap-2.5 group">
@@ -46,7 +45,6 @@ const tabIndices = [0, 1, 2, 3];
           </span>
         </a>
 
-        <!-- Desktop Nav -->
         <nav class="hidden items-center gap-7 text-sm font-medium text-[#6E6E73] md:flex">
           <a href="#solutions" class="transition hover:text-[#1D1D1F]">
             {langs.map((l) => (
@@ -65,7 +63,6 @@ const tabIndices = [0, 1, 2, 3];
           </a>
         </nav>
 
-        <!-- Actions: Trilingual Pill + CTA -->
         <div class="flex items-center gap-3">
           <div class="flex items-center rounded-full border border-black/10 bg-[#F5F5F7] p-0.5 text-xs font-medium">
             <button data-set-lang="zh-Hant" class="lang-pill cursor-pointer rounded-full bg-white px-2.5 py-1 text-[#1D1D1F] shadow-xs transition">
@@ -92,7 +89,6 @@ const tabIndices = [0, 1, 2, 3];
     </header>
 
     <main>
-      <!-- Hero Section -->
       <section class="mx-auto max-w-5xl px-6 pt-24 pb-20 text-center md:pt-32 md:pb-28">
         <div class="reveal inline-flex items-center rounded-full border border-black/8 bg-[#F5F5F7] px-4 py-1.5 text-xs font-medium text-[#6E6E73]">
           {langs.map((l) => (
@@ -125,7 +121,7 @@ const tabIndices = [0, 1, 2, 3];
             ))}
           </a>
           <a
-            href="#solutions"
+            href="#scenarios"
             class="rounded-full border border-black/12 bg-white px-6 py-3 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
           >
             {langs.map((l) => (
@@ -145,7 +141,6 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- Core Solutions (Apple 12-Col Bento Grid) -->
       <section id="solutions" class="border-y border-black/5 bg-[#F5F5F7] py-20 md:py-28">
         <div class="mx-auto max-w-6xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
@@ -193,9 +188,9 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- Four Core Industries (Xiaomi Interactive Tabs) -->
+      <!-- Wardz-Inspired Clean Layered Major Core Solutions -->
       <section id="scenarios" class="py-20 md:py-28">
-        <div class="mx-auto max-w-5xl px-6">
+        <div class="mx-auto max-w-6xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
             <p class="text-xs font-semibold tracking-widest uppercase text-[#0071E3]">
               {langs.map((l) => (
@@ -207,6 +202,11 @@ const tabIndices = [0, 1, 2, 3];
                 <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.title}</span>
               ))}
             </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#6E6E73] md:text-base">
+              {langs.map((l) => (
+                <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.desc}</span>
+              ))}
+            </p>
           </div>
 
           <div class="reveal mt-10 flex flex-wrap justify-center gap-2">
@@ -227,41 +227,59 @@ const tabIndices = [0, 1, 2, 3];
             ))}
           </div>
 
-          <div class="reveal mt-8">
+          <div class="reveal mt-10">
             {tabIndices.map((idx) => (
               <div
                 data-tab-panel={idx}
-                class={`tab-panel rounded-3xl border border-black/8 bg-[#F5F5F7]/75 p-8 md:p-10 ${idx !== 0 ? "hidden" : ""}`}
+                class={`tab-panel rounded-3xl border border-black/8 bg-white p-8 shadow-sm md:p-12 ${idx !== 0 ? "hidden" : ""}`}
               >
-                <span class="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-[#0071E3] shadow-2xs">
-                  {langs.map((l) => (
-                    <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].tag}</span>
-                  ))}
-                </span>
+                <div class="grid gap-10 md:grid-cols-12 md:items-start">
+                  <!-- Left Column: Problem & Approach -->
+                  <div class="md:col-span-7">
+                    <div class="flex items-center gap-3">
+                      <span class="text-xs font-bold tracking-widest text-[#0071E3]">
+                        {siteConfig.langs["zh-Hant"].scenarios.tabs[idx].num}
+                      </span>
+                      <span class="h-3.5 w-px bg-black/15"></span>
+                      <span class="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
+                        {langs.map((l) => (
+                          <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].tag}</span>
+                        ))}
+                      </span>
+                    </div>
 
-                <h3 class="mt-5 text-2xl font-semibold tracking-tight text-[#1D1D1F]">
-                  {langs.map((l) => (
-                    <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].title}</span>
-                  ))}
-                </h3>
+                    <h3 class="mt-4 text-2xl font-semibold tracking-tight text-[#1D1D1F] md:text-3xl">
+                      {langs.map((l) => (
+                        <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].title}</span>
+                      ))}
+                    </h3>
 
-                <p class="mt-3 text-sm leading-relaxed text-[#6E6E73] md:text-base">
-                  {langs.map((l) => (
-                    <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].desc}</span>
-                  ))}
-                </p>
+                    <p class="mt-4 text-sm leading-relaxed text-[#6E6E73] md:text-base">
+                      {langs.map((l) => (
+                        <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].desc}</span>
+                      ))}
+                    </p>
+                  </div>
 
-                <div class="mt-6 rounded-2xl border border-black/6 bg-white p-5">
-                  <p class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                  <!-- Right Column: Structured Deliverables & Impact (No Nested Box) -->
+                  <div class="border-t border-black/8 pt-8 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">
+                      {langs.map((l) => (
+                        <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].highlightsLabel}</span>
+                      ))}
+                    </p>
+
                     {langs.map((l) => (
-                      <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].outcomeLabel}</span>
+                      <ul data-lang={l} class={`mt-5 space-y-4 ${l !== "zh-Hant" ? "hidden" : ""}`}>
+                        {siteConfig.langs[l].scenarios.tabs[idx].highlights.map((point) => (
+                          <li class="flex items-start gap-3 text-sm leading-relaxed text-[#1D1D1F]">
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3]"></span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
                     ))}
-                  </p>
-                  <p class="mt-1.5 text-sm font-medium text-[#1D1D1F]">
-                    {langs.map((l) => (
-                      <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].scenarios.tabs[idx].outcome}</span>
-                    ))}
-                  </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -269,7 +287,6 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- Process Section -->
       <section id="process" class="border-y border-black/5 bg-[#F5F5F7] py-20 md:py-28">
         <div class="mx-auto max-w-6xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
@@ -307,7 +324,6 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- Contact CTA -->
       <section id="contact" class="py-20 md:py-28">
         <div class="mx-auto max-w-3xl px-6 text-center reveal">
           <p class="text-xs font-semibold tracking-widest uppercase text-[#0071E3]">
