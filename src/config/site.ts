@@ -5,7 +5,7 @@ export const siteConfig = {
   langs: {
     "zh-Hant": {
       nav: {
-        solutions: "系統能力",
+        solutions: "核心能力",
         scenarios: "主要核心方案",
         process: "合作流程",
         cta: "聯絡評估",
@@ -23,7 +23,7 @@ export const siteConfig = {
         ],
       },
       solutions: {
-        eyebrow: "系統與基礎架構",
+        eyebrow: "核心能力",
         title: "專為沒有龐大 IT 團隊的企業打造。",
         desc: "大多數中小企業並不需要空泛的 AI 策略簡報，而是需要清晰的營運系統與切實省時的自動化方案。",
         cards: [
@@ -58,52 +58,96 @@ export const siteConfig = {
             num: "01",
             label: "貨倉與建材批發",
             tag: "B2B 物流與批發",
-            title: "點貨庫位查詢、相似建材辨識與建商通知",
-            desc: "協助貨倉與建築原材料批發處理進出貨點數與實時庫位查詢、相似建材快速辨識查貨，以及長期建築商報價與存貨變動自動通知流程。",
-            highlightsLabel: "關鍵交付與改善",
-            highlights: [
-              "縮短日常盤點與倉位查貨時間，減少人工核對錯漏",
-              "輔助辨識相似規格建材，加快前線配貨與回覆速度",
-              "建商報價與存貨變動即時同步通知，減少重複電話追問",
+            title: "加快點貨庫位查詢、相似建材辨識與建商通知。",
+            desc: "針對貨倉與建築原材料批發的日常高頻場景，將人手翻查庫位、肉眼比對相似型號建材，以及逐一通知合作建築商報價與到貨變動的流程數字化與自動化。",
+            valueLabel: "核心價值",
+            valueText: "縮短盤點、查貨與報價跟進時間，降低人手核對錯漏。",
+            featuresLabel: "重點功能與實際改善",
+            features: [
+              {
+                title: "即時庫位與進出貨點數查詢",
+                desc: "前線人員快速核對貨品庫位與庫存狀態，減少來回倉區翻找與重複點算工時。",
+              },
+              {
+                title: "相似建材輔助辨識查貨",
+                desc: "透過相片與規格比對快速鎖定外觀相近建材型號，避免執錯貨或出錯單。",
+              },
+              {
+                title: "合作建築商報價與存貨變動通知",
+                desc: "到貨、缺貨或價格調整時自動整理清單並經人手核准發出通知，加快建商報價回應。",
+              },
             ],
           },
           {
             num: "02",
             label: "美容與預約服務",
             tag: "動態排期服務",
-            title: "對話預約排期與即日順延改期跟進",
-            desc: "支援 WhatsApp / Telegram 預約時段安排與確認通知，並協助師傅在即日時間臨時調整時，快速通知受影響客戶及更新排程。",
-            highlightsLabel: "關鍵交付與改善",
-            highlights: [
-              "按服務時長自動匹配空檔並發送確認，減少來回對期",
-              "師傅臨時順延時一鍵通知受影響客人並協調新時段",
-              "提升排期協調效率與客戶到店體驗，降低空檔浪費",
+            title: "簡化對話預約排期與即日順延改期跟進。",
+            desc: "支援 WhatsApp / Telegram 預約時段安排與 SMS 確認通知，並協助師傅在即日時間臨時調整時，快速通知受影響客戶及更新排程。",
+            valueLabel: "核心價值",
+            valueText: "減少人手反覆對期時間，提升排期協調效率與客戶體驗。",
+            featuresLabel: "重點功能與實際改善",
+            features: [
+              {
+                title: "按服務時長匹配空檔與確認",
+                desc: "自動比對師傅時段並發送確認通知，減少人工來回對期與漏接查詢。",
+              },
+              {
+                title: "即日順延與改期快速協調",
+                desc: "師傅臨時順延時通知受影響客人並提議新時段，同步更新排程看板。",
+              },
+              {
+                title: "人手審批把關與例外轉交",
+                desc: "遇客人拒絕新時段或特殊調整時轉交人手確認，避免全自動誤改排程。",
+              },
             ],
           },
           {
             num: "03",
             label: "中小企共通營運",
             tag: "行政與網站基建",
-            title: "日常行政流程整理與低成本對外基建",
+            title: "整理日常行政流程與低成本對外基建。",
             desc: "涵蓋會計及一般小型公司單據整理、跨系統資料同步與跟進提醒，配搭低 TCO 三語靜態網站與企業電郵基礎建設。",
-            highlightsLabel: "關鍵交付與改善",
-            highlights: [
-              "減少單據分類、資料抄寫與缺漏文件追收的重複工時",
-              "建立繁簡英三語專業門面與穩定企業電郵，零高昂月費",
-              "模組化架構易於維護與擴展，讓團隊專注核心業務",
+            valueLabel: "核心價值",
+            valueText: "減少重複行政工時與平台鎖定成本，讓團隊專注核心業務。",
+            featuresLabel: "重點功能與實際改善",
+            features: [
+              {
+                title: "單據整理、資料同步與缺漏追問",
+                desc: "協助擷取單據欄位、同步跨工具資料及提醒缺漏文件，減少人手抄寫錯漏。",
+              },
+              {
+                title: "低 TCO 三語網站與企業電郵",
+                desc: "以輕量靜態架構與完整 DNS 驗證部署專業網站與企業電郵，維持低長期擁有成本。",
+              },
+              {
+                title: "人手審批關卡與可攜式架構",
+                desc: "關鍵寫入與對外發信保留人手把關，架構清晰易維護，避免高昂平台綁定。",
+              },
             ],
           },
           {
             num: "04",
-            label: "Inbound 客源引擎",
-            tag: "免 Cold Call 獲客",
-            title: "主動吸客入口與前後成效量化追蹤",
+            label: "免 Cold Call 客源引擎",
+            tag: "Inbound 獲客與量化",
+            title: "建立主動吸客入口與前後成效追蹤。",
             desc: "協助抗拒 Cold Call 的中小企建立清晰對外吸客入口與查詢分流跟進，並以 Before / After 指標檢視效率與轉化成效。",
-            highlightsLabel: "關鍵交付與改善",
-            highlights: [
-              "建立低門檻查詢與預約入口，加快首次回覆速度",
-              "自動分流查詢意圖並提醒跟進，防止潛在客源流失",
-              "對比導入前後回覆時效與線索轉化，成效有跡可循",
+            valueLabel: "核心價值",
+            valueText: "提升查詢回應速度與線索跟進清晰度，成效有跡可循。",
+            featuresLabel: "重點功能與實際改善",
+            features: [
+              {
+                title: "低門檻主動吸客與查詢入口",
+                desc: "建立清晰查詢與預約路徑，加快首次回覆速度，減少潛在客戶流失。",
+              },
+              {
+                title: "查詢意圖分流與跟進提醒",
+                desc: "自動整理查詢重點與跟進提醒，協助團隊集中處理有效線索。",
+              },
+              {
+                title: "Before / After 成效對比追蹤",
+                desc: "鎖定開工前基線並對比導入後回覆時效與線索進展，讓成效可量化檢視。",
+              },
             ],
           },
         ],
@@ -144,7 +188,7 @@ export const siteConfig = {
     },
     "zh-Hans": {
       nav: {
-        solutions: "系统能力",
+        solutions: "核心能力",
         scenarios: "主要核心方案",
         process: "合作流程",
         cta: "联络评估",
@@ -162,7 +206,7 @@ export const siteConfig = {
         ],
       },
       solutions: {
-        eyebrow: "系统与基础架构",
+        eyebrow: "核心能力",
         title: "专为没有庞大 IT 团队的企业打造。",
         desc: "大多数中小企业并不需要空泛的 AI 策略简报，而是需要清晰的运营系统与切实省时的自动化方案。",
         cards: [
@@ -197,52 +241,96 @@ export const siteConfig = {
             num: "01",
             label: "货仓与建材批发",
             tag: "B2B 物流与批发",
-            title: "点货库位查询、相似建材辨识与建商通知",
-            desc: "协助货仓与建筑原材料批发处理进出货点数与实时库位查询、相似建材快速辨识查货，以及长期建筑商报价与存货变动自动通知流程。",
-            highlightsLabel: "关键交付与改善",
-            highlights: [
-              "缩短日常盘点与仓位查货时间，减少人工核对错漏",
-              "辅助辨识相似规格建材，加快前线配货与回复速度",
-              "建商报价与存货变动即时同步通知，减少重复电话追问",
+            title: "加快点货库位查询、相似建材辨识与建商通知。",
+            desc: "针对货仓与建筑原材料批发的日常高频场景，将人手翻查库位、肉眼比对相似型号建材，以及逐一通知合作建筑商报价与到货变动的流程数字化与自动化。",
+            valueLabel: "核心价值",
+            valueText: "缩短盘点、查货与报价跟进时间，降低人手核对错漏。",
+            featuresLabel: "重点功能与实际改善",
+            features: [
+              {
+                title: "即时库位与进出货点数查询",
+                desc: "前线人员快速核对货品库位与库存状态，减少来回仓区翻找与重复点算工时。",
+              },
+              {
+                title: "相似建材辅助辨识查货",
+                desc: "透过相片与规格比对快速锁定外观相近建材型号，避免执错货或出错单。",
+              },
+              {
+                title: "合作建筑商报价与存货变动通知",
+                desc: "到货、缺货或价格调整时自动整理清单并经人手核准发出通知，加快建商报价响应。",
+              },
             ],
           },
           {
             num: "02",
             label: "美容与预约服务",
             tag: "动态排期服务",
-            title: "对话预约排期与即日顺延改期跟进",
-            desc: "支持 WhatsApp / Telegram 预约时段安排与确认通知，并协助师傅在即日时间临时调整时，快速通知受影响客户及更新排程。",
-            highlightsLabel: "关键交付与改善",
-            highlights: [
-              "按服务时长自动匹配空档并发送确认，减少来回对期",
-              "师傅临时顺延时一键通知受影响客人并协调新时段",
-              "提升排期协调效率与客户到店体验，降低空档浪费",
+            title: "简化对话预约排期与即日顺延改期跟进。",
+            desc: "支持 WhatsApp / Telegram 预约时段安排与 SMS 确认通知，并协助师傅在即日时间临时调整时，快速通知受影响客户及更新排程。",
+            valueLabel: "核心价值",
+            valueText: "减少人手反复对期时间，提升排期协调效率与客户体验。",
+            featuresLabel: "重点功能与实际改善",
+            features: [
+              {
+                title: "按服务时长匹配空档与确认",
+                desc: "自动比对师傅时段并发送确认通知，减少人工来回对期与漏接查询。",
+              },
+              {
+                title: "即日顺延与改期快速协调",
+                desc: "师傅临时顺延通知受影响客人并提议新时段，同步更新排程看板。",
+              },
+              {
+                title: "人手审批把关与例外转交",
+                desc: "遇客人拒绝新时段或特殊调整时转交人手确认，避免全自动误改排程。",
+              },
             ],
           },
           {
             num: "03",
             label: "中小企共通运营",
             tag: "行政与网站基建",
-            title: "日常行政流程整理与低成本对外基建",
+            title: "整理日常行政流程与低成本对外基建。",
             desc: "涵盖会计及一般小型公司单据整理、跨系统资料同步与跟进提醒，配搭低 TCO 三语静态网站与企业电邮基础设施。",
-            highlightsLabel: "关键交付与改善",
-            highlights: [
-              "减少单据分类、资料抄写与缺漏文件追收的重复工时",
-              "建立繁简英三语专业门面与稳定企业电邮，零高昂月费",
-              "模块化架构易于维护与扩展，让团队专注核心业务",
+            valueLabel: "核心价值",
+            valueText: "减少重复行政工时与平台锁定成本，让团队专注核心业务。",
+            featuresLabel: "重点功能与实际改善",
+            features: [
+              {
+                title: "单据整理、资料同步与缺漏追问",
+                desc: "协助撷取单据栏位、同步跨工具资料及提醒缺漏文件，减少人手抄写错漏。",
+              },
+              {
+                title: "低 TCO 三语网站与企业电邮",
+                desc: "以轻量静态架构与完整 DNS 验证部署专业网站与企业电邮，维持低长期拥有成本。",
+              },
+              {
+                title: "人手审批关卡与可携式架构",
+                desc: "关键写入与对外发信保留人手把关，架构清晰易维护，避免高昂平台绑定。",
+              },
             ],
           },
           {
             num: "04",
-            label: "Inbound 客源引擎",
-            tag: "免 Cold Call 获客",
-            title: "主动吸客入口与前后成效量化追踪",
+            label: "免 Cold Call 客源引擎",
+            tag: "Inbound 获客与量化",
+            title: "建立主动吸客入口与前后成效追踪。",
             desc: "协助抗拒 Cold Call 的中小企业建立清晰对外吸客入口与查询分流跟进，并以 Before / After 指标检视效率与转化成效。",
-            highlightsLabel: "关键交付与改善",
-            highlights: [
-              "建立低门槛查询与预约入口，加快首次回复速度",
-              "自动分流查询意图并提醒跟进，防止潜在客源流失",
-              "对比导入前后回复时效与线索转化，成效有迹可循",
+            valueLabel: "核心价值",
+            valueText: "提升查询回应速度与线索跟进清晰度，成效有迹可循。",
+            featuresLabel: "重点功能与实际改善",
+            features: [
+              {
+                title: "低门槛主动吸客与查询入口",
+                desc: "建立清晰查询与预约路径，加快首次回复速度，减少潜在客户流失。",
+              },
+              {
+                title: "查询意图分流与跟进提醒",
+                desc: "自动整理查询重点与跟进提醒，协助团队集中处理有效线索。",
+              },
+              {
+                title: "Before / After 成效对比追踪",
+                desc: "锁定开工前基线并对比导入后回复时效与线索进展，让成效可量化检视。",
+              },
             ],
           },
         ],
@@ -336,52 +424,96 @@ export const siteConfig = {
             num: "01",
             label: "Warehouse & Materials",
             tag: "B2B Logistics & Wholesale",
-            title: "Inventory & Bin Lookup, Visual Material Checks & Contractor Alerts",
-            desc: "Supports receiving counts and real-time bin lookups, photo-assisted lookup for visually similar building materials, and automated contractor quote and stock-change alerts.",
-            highlightsLabel: "Key Deliverables & Impact",
-            highlights: [
-              "Faster receiving counts and bin location lookups with fewer manual errors",
-              "Visual similarity checks to speed up material matching on the floor",
-              "Automated quote and stock-change updates for recurring contractors",
+            title: "Faster inventory lookups, visual material checks & contractor alerts.",
+            desc: "Digitizes and streamlines high-frequency warehouse and building-material workflows—replacing manual bin hunting, visual guesswork on similar SKUs, and manual contractor quote/stock notifications.",
+            valueLabel: "Core Value",
+            valueText: "Shorter count, lookup, and quote follow-up times with fewer manual errors.",
+            featuresLabel: "Key Capabilities & Improvements",
+            features: [
+              {
+                title: "Real-Time Bin & Receiving Count Lookup",
+                desc: "Staff quickly verify bin locations and stock status, cutting aisle hunting and recount hours.",
+              },
+              {
+                title: "Photo-Assisted Similar Material Lookup",
+                desc: "Match visually similar building materials via photo and spec checks to avoid picking or order mistakes.",
+              },
+              {
+                title: "Contractor Quote & Stock-Change Alerts",
+                desc: "Prepare quote and stock-change updates with human approval to speed up contractor follow-through.",
+              },
             ],
           },
           {
             num: "02",
             label: "Salons & Bookings",
             tag: "Dynamic Scheduling",
-            title: "Conversational Booking & Same-Day Delay Rescheduling",
-            desc: "Supports WhatsApp/Telegram appointment matching and confirmations, while helping stylists notify affected clients and adjust schedules when same-day delays happen.",
-            highlightsLabel: "Key Deliverables & Impact",
-            highlights: [
-              "Duration-aware slot matching and confirmations with less manual back-and-forth",
-              "Fast client notifications and slot proposals when appointments shift",
-              "Smoother schedule coordination and better client retention",
+            title: "Streamlined appointment booking & same-day delay updates.",
+            desc: "Supports WhatsApp/Telegram booking slot matching and SMS confirmations, while helping stylists notify affected clients and update schedules during same-day delays.",
+            valueLabel: "Core Value",
+            valueText: "Less back-and-forth coordination time and smoother client scheduling.",
+            featuresLabel: "Key Capabilities & Improvements",
+            features: [
+              {
+                title: "Duration-Aware Slot Matching & Confirmation",
+                desc: "Match service duration to open slots and send confirmations with less manual back-and-forth.",
+              },
+              {
+                title: "Same-Day Delay Notifications & Rescheduling",
+                desc: "Alert affected clients, propose alternative times, and update the schedule when delays occur.",
+              },
+              {
+                title: "Human Approval & Exception Escalation",
+                desc: "Route declined slots or special adjustments to staff so schedules stay accurate.",
+              },
             ],
           },
           {
             num: "03",
             label: "SMB Admin & Web",
             tag: "Ops & Web Foundation",
-            title: "Daily Admin Automation & Low-TCO Web Infrastructure",
+            title: "Cleaner daily admin workflows & low-TCO web infrastructure.",
             desc: "Covers document organization, cross-system syncing, and follow-up reminders for accounting and small businesses, paired with low-TCO trilingual websites and business email.",
-            highlightsLabel: "Key Deliverables & Impact",
-            highlights: [
-              "Cuts repetitive hours spent sorting receipts, re-entering data, and chasing files",
-              "Fast trilingual static web presence and verified business email without heavy SaaS fees",
-              "Modular, maintainable foundation built for long-term ownership",
+            valueLabel: "Core Value",
+            valueText: "Lower repetitive admin hours and ongoing software lock-in.",
+            featuresLabel: "Key Capabilities & Improvements",
+            features: [
+              {
+                title: "Document Sorting, Syncing & Missing-File Reminders",
+                desc: "Extract document fields, sync across tools, and follow up on missing items with fewer manual entry errors.",
+              },
+              {
+                title: "Low-TCO Trilingual Site & Business Email",
+                desc: "Deploy a fast static site and verified business email with minimal ongoing overhead.",
+              },
+              {
+                title: "HITL Controls & Portable Architecture",
+                desc: "Keep human review on key writes and external sends with a clean, maintainable stack.",
+              },
             ],
           },
           {
             num: "04",
             label: "Inbound Lead Engine",
             tag: "No-Cold-Call Growth",
-            title: "Structured Inbound Capture & Before/After ROI Tracking",
-            desc: "Helps SMBs avoiding cold calls establish clear inquiry entry points and automated routing, backed by before-and-after efficiency and conversion tracking.",
-            highlightsLabel: "Key Deliverables & Impact",
-            highlights: [
-              "Low-friction inquiry and booking flows that improve speed to lead",
-              "Intent routing and follow-up reminders so qualified leads never slip",
-              "Clear before-and-after benchmarks across response time and lead flow",
+            title: "Structured inbound capture & before/after tracking.",
+            desc: "Helps SMBs avoiding cold calls establish clear inquiry entry points and routing, tracked against before-and-after efficiency and lead metrics.",
+            valueLabel: "Core Value",
+            valueText: "Faster inquiry response and clearer visibility into lead flow and outcomes.",
+            featuresLabel: "Key Capabilities & Improvements",
+            features: [
+              {
+                title: "Low-Friction Inbound Inquiry Entry",
+                desc: "Create clear inquiry and booking paths that improve speed to lead and reduce drop-off.",
+              },
+              {
+                title: "Intent Routing & Follow-Up Prompts",
+                desc: "Organize inquiry intent and follow-up reminders so qualified leads stay on track.",
+              },
+              {
+                title: "Before / After Benchmark Tracking",
+                desc: "Establish a baseline and compare response speed and lead progress after rollout.",
+              },
             ],
           },
         ],
