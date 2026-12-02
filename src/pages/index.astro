@@ -34,7 +34,6 @@ const tabIndices = [0, 1, 2, 3];
   </head>
 
   <body class="bg-white text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15">
-    <!-- Sticky Frosted-Glass Header -->
     <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#" class="flex items-center gap-2.5 group">
@@ -46,7 +45,6 @@ const tabIndices = [0, 1, 2, 3];
           </span>
         </a>
 
-        <!-- Desktop Nav -->
         <nav class="hidden items-center gap-7 text-sm font-medium text-[#6E6E73] md:flex">
           <a href="#solutions" class="transition hover:text-[#1D1D1F]">
             {langs.map((l) => (
@@ -65,7 +63,6 @@ const tabIndices = [0, 1, 2, 3];
           </a>
         </nav>
 
-        <!-- Actions: Trilingual Pill + CTA -->
         <div class="flex items-center gap-3">
           <div class="flex items-center rounded-full border border-black/10 bg-[#F5F5F7] p-0.5 text-xs font-medium">
             <button data-set-lang="zh-Hant" class="lang-pill cursor-pointer rounded-full bg-white px-2.5 py-1 text-[#1D1D1F] shadow-xs transition">
@@ -92,7 +89,7 @@ const tabIndices = [0, 1, 2, 3];
     </header>
 
     <main>
-      <!-- 1. Hero Section (DeepSeek Centered Whitespace) -->
+      <!-- Hero Section -->
       <section class="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center md:pt-32 md:pb-28">
         <div class="reveal inline-flex items-center rounded-full border border-black/8 bg-[#F5F5F7] px-4 py-1.5 text-xs font-medium text-[#6E6E73]">
           {langs.map((l) => (
@@ -100,7 +97,10 @@ const tabIndices = [0, 1, 2, 3];
           ))}
         </div>
 
-        <h1 class="reveal mt-7 text-4xl font-semibold tracking-tight text-[#1D1D1F] sm:text-5xl md:text-6xl">
+        <h1
+          style="font-size: clamp(1.35rem, 2.3vw, 2.2rem); line-height: 1.25;"
+          class="reveal mx-auto mt-7 max-w-none font-semibold tracking-tight text-[#1D1D1F] md:whitespace-nowrap"
+        >
           {langs.map((l) => (
             <span data-lang={l} class={l !== "zh-Hant" ? "hidden" : ""}>{siteConfig.langs[l].hero.title}</span>
           ))}
@@ -142,7 +142,7 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- 2. Core Solutions (Apple 12-Col Asymmetric Bento Grid: 7+5, 5+7) -->
+      <!-- Core Solutions (Apple 12-Col Bento Grid) -->
       <section id="solutions" class="border-y border-black/5 bg-[#F5F5F7] py-20 md:py-28">
         <div class="mx-auto max-w-6xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
@@ -190,7 +190,7 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- 3. Four Core Industries (Xiaomi Interactive Tabs) -->
+      <!-- Four Core Industries (Xiaomi Interactive Tabs) -->
       <section id="scenarios" class="py-20 md:py-28">
         <div class="mx-auto max-w-5xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
@@ -206,7 +206,6 @@ const tabIndices = [0, 1, 2, 3];
             </h2>
           </div>
 
-          <!-- Tab Buttons (4 Industries) -->
           <div class="reveal mt-10 flex flex-wrap justify-center gap-2">
             {tabIndices.map((idx) => (
               <button
@@ -225,7 +224,6 @@ const tabIndices = [0, 1, 2, 3];
             ))}
           </div>
 
-          <!-- Tab Panels -->
           <div class="reveal mt-8">
             {tabIndices.map((idx) => (
               <div
@@ -268,7 +266,7 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- 4. Process Section -->
+      <!-- Process Section -->
       <section id="process" class="border-y border-black/5 bg-[#F5F5F7] py-20 md:py-28">
         <div class="mx-auto max-w-6xl px-6">
           <div class="mx-auto max-w-2xl text-center reveal">
@@ -306,7 +304,7 @@ const tabIndices = [0, 1, 2, 3];
         </div>
       </section>
 
-      <!-- 5. Contact CTA -->
+      <!-- Contact CTA -->
       <section id="contact" class="py-20 md:py-28">
         <div class="mx-auto max-w-3xl px-6 text-center reveal">
           <p class="text-xs font-semibold tracking-widest uppercase text-[#0071E3]">
@@ -357,7 +355,6 @@ const tabIndices = [0, 1, 2, 3];
       </section>
     </main>
 
-    <!-- Minimal Footer -->
     <footer class="border-t border-black/5 bg-[#F5F5F7] py-10">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-[#6E6E73] sm:flex-row">
         <div>
@@ -381,7 +378,6 @@ const tabIndices = [0, 1, 2, 3];
     </footer>
 
     <script is:inline>
-      // Language Switcher
       const langPills = document.querySelectorAll("[data-set-lang]");
       function setLanguage(lang) {
         document.documentElement.lang = lang;
@@ -400,7 +396,6 @@ const tabIndices = [0, 1, 2, 3];
         btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-set-lang")));
       });
 
-      // Scenario Tabs (4 Industries)
       const tabBtns = document.querySelectorAll("[data-tab-btn]");
       const tabPanels = document.querySelectorAll("[data-tab-panel]");
       tabBtns.forEach((btn) => {
@@ -422,7 +417,6 @@ const tabIndices = [0, 1, 2, 3];
         });
       });
 
-      // Scroll Reveal
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -436,7 +430,6 @@ const tabIndices = [0, 1, 2, 3];
       );
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-      // Copy Email
       const copyBtn = document.getElementById("copy-email-btn");
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
