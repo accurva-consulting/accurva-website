@@ -1,398 +1,346 @@
-export type Lang = 'zh-Hant' | 'zh-Hans' | 'en';
-
-export interface ServicePillar {
-  id: string;
-  tag: Record<Lang, string>;
-  title: Record<Lang, string>;
-  problem: Record<Lang, string>;
-  solution: Record<Lang, string>;
-  aiRole: Record<Lang, string>;
-  measurement: Record<Lang, string>;
-  control: Record<Lang, string>;
-}
-
-export interface SiteConfig {
-  brandName: string;
-  domain: string;
-  previewUrl: string;
-  email: string;
-  location: Record<Lang, string>;
-  hero: {
-    badge: Record<Lang, string>;
-    headline: Record<Lang, string>;
-    subheadline: Record<Lang, string>;
-    trustItems: Record<Lang, string[]>;
-  };
-  pillars: ServicePillar[];
-  excludedSectorsNote: Record<Lang, string>;
-  processSteps: {
-    step: string;
-    title: Record<Lang, string>;
-    desc: Record<Lang, string>;
-  }[];
-  cta: {
-    title: Record<Lang, string>;
-    subtitle: Record<Lang, string>;
-    copyButton: Record<Lang, string>;
-    copiedText: Record<Lang, string>;
-    emailButton: Record<Lang, string>;
-  };
-  footer: {
-    copyright: Record<Lang, string>;
-    note: Record<Lang, string>;
-  };
-}
-
-export const siteConfig: SiteConfig = {
-  brandName: 'Accurva Consulting Inc.',
-  domain: 'https://accurva.ca',
-  previewUrl: 'https://accurva-website.pages.dev',
-  email: 'support@accurva.ca',
-  location: {
-    'zh-Hant': '加拿大 卡加利（Calgary, AB）',
-    'zh-Hans': '加拿大 卡尔加里（Calgary, AB）',
-    en: 'Calgary, Alberta, Canada',
-  },
-  hero: {
-    badge: {
-      'zh-Hant': 'Operations Agency · 低 TCO 系統與務實 AI',
-      'zh-Hans': 'Operations Agency · 低 TCO 系统与务实 AI',
-      en: 'Operations Agency · Lean Systems & Practical AI',
-    },
-    headline: {
-      'zh-Hant': '更輕量的系統，更省時的營運。',
-      'zh-Hans': '更轻量的系统，更省时的运营。',
-      en: 'Leaner Systems. Smarter Operations.',
-    },
-    subheadline: {
-      'zh-Hant':
-        '先建立穩固營運系統與標準化工作流，再疊加務實 AI 輔助。聚焦加拿大中小企高重複痛點，以可量化的前後成效與人工把關控制（HITL）穩健落地。',
-      'zh-Hans':
-        '先建立稳固运营系统与标准化工作流，再叠加务实 AI 辅助。聚焦加拿大中小企业高重复痛点，以可量化的前后成效与人工把关控制（HITL）稳健落地。',
-      en:
-        'Reliable operational workflows first, practical AI second. Built for Canadian SMBs with measurable before-and-after impact and human-in-the-loop controls.',
-    },
-    trustItems: {
-      'zh-Hant': [
-        '先建系統 · 再疊加 AI',
-        '低 TCO · 零平台鎖定',
-        'Before / After 可量化成效',
-      ],
-      'zh-Hans': [
-        '先建系统 · 再叠加 AI',
-        '低 TCO · 零平台锁定',
-        'Before / After 可量化成效',
-      ],
-      en: [
-        'Systems First · Practical AI',
-        'Low TCO · Zero Lock-In',
-        'Measurable Before / After ROI',
-      ],
-    },
-  },
-  pillars: [
-    {
-      id: 'warehouse-building-materials',
-      tag: {
-        'zh-Hant': '01 · 貨倉物流與建築原材料批發',
-        'zh-Hans': '01 · 货仓物流与建筑原材料批发',
-        en: '01 · Warehouse & Building Materials',
+export const siteConfig = {
+  brandName: "Accurva Consulting Inc.",
+  location: "Calgary, Alberta, Canada",
+  email: "support@accurva.ca",
+  langs: {
+    "zh-Hant": {
+      nav: { solutions: "核心方案", scenarios: "四大產業", process: "合作流程", cta: "聯絡評估" },
+      hero: {
+        badge: "Calgary · 企業營運系統與 AI 自動化",
+        title: "先建穩固系統，再疊加務實 AI。",
+        desc: "Accurva 專為 Calgary 中小企業打造現代化網站門面、中英雙語 AI 助理與日常行政自動化——無需自建內部 IT 部門，亦無需複雜的企業級架構，助您以最低成本全面提升營運效率。",
+        primaryCta: "聯絡了解詳情",
+        secondaryCta: "瀏覽核心方案",
+        trust: [
+          "紮根 Calgary · 創辦人親自交付",
+          "繁簡中文及英文三語原生支援",
+          "低 TCO 容器架構 · 零平台綁定",
+        ],
       },
-      title: {
-        'zh-Hant': '點貨庫位追蹤、相似建材影相查貨與建商報價通知',
-        'zh-Hans': '点货库位追踪、相似建材拍照查货与建商报价通知',
-        en: 'Inventory Tracking, Photo Lookup & Contractor Alerts',
+      solutions: {
+        eyebrow: "核心方案",
+        title: "專為沒有龐大 IT 團隊的企業打造。",
+        desc: "大多數中小企業並不需要空泛的 AI 策略簡報，而是需要清晰的營運系統與切實省時的自動化方案。",
+        cards: [
+          {
+            tag: "系統與門面",
+            title: "現代化網站建置與雲端部署",
+            desc: "為缺乏官方網站或網站過時的企業，打造極速載入、支援中英雙語與 SEO/AI 搜尋優化的專業門面。採用可攜式架構，未來可隨時無縫遷移至獨立伺服器。",
+          },
+          {
+            tag: "客戶服務",
+            title: "24/7 雙語 AI 客服與預約管理",
+            desc: "全天候即時回應英文及中文查詢，自動將對話轉化為日曆預約與排期跟進，大幅減少人工來回溝通與非營業時間的潛在客戶流失。",
+          },
+          {
+            tag: "日常營運",
+            title: "行政流程與文件自動化",
+            desc: "從單據整理、表單資料擷取、報價與通知到跨工具數據同步，協助團隊擺脫重複性行政文書，降低人手輸入誤差。",
+          },
+          {
+            tag: "低成本與可擴展",
+            title: "輕量化自建架構，完全由您掌控",
+            desc: "堅持以投資回報（ROI）與可量化成效為先，只在能實質省時或增收時建議導入。所有系統維持極低總持有成本（TCO），絕無平台鎖定風險。",
+          },
+        ],
       },
-      problem: {
-        'zh-Hant':
-          '進出貨點數、上架擺位與實時查貨依賴人手，易漏數或搵貨慢；相似建材外觀相近難辨認；長期建築商查報價與等存貨變動通知耗時。',
-        'zh-Hans':
-          '进出货点数、上架摆位与实时查货依赖人手，易漏数或找货慢；相似建材外观相近难辨认；长期建筑商查报价与等存货变动通知耗时。',
-        en:
-          'Manual receiving, put-away, and stock lookups slow down operations; visually similar building materials are hard to distinguish; contractor quote and stock updates take manual follow-up.',
+      scenarios: {
+        eyebrow: "四大核心產業",
+        title: "聚焦高重複痛點與可複製場景。",
+        tabs: [
+          {
+            label: "貨倉與建材批發",
+            tag: "B2B 物流與批發",
+            title: "加快點貨庫位查詢、相似建材辨識與建商通知。",
+            desc: "協助貨倉與建築原材料批發處理進出貨點數與庫位查詢、相似建材快速辨識查貨，以及長期建築商報價與存貨變動通知流程。",
+            outcomeLabel: "實際營運成效",
+            outcome: "縮短盤點、查貨與報價跟進時間，降低人工核對錯漏。",
+          },
+          {
+            label: "美容與預約服務",
+            tag: "動態排期行業",
+            title: "簡化對話預約排期與即日順延改期跟進。",
+            desc: "支援 WhatsApp / Telegram 預約時段安排與確認通知，並協助師傅在即日時間調整時更快通知受影響客戶及更新排程。",
+            outcomeLabel: "實際營運成效",
+            outcome: "減少人工反覆對期時間，提升排期協調效率與客戶體驗。",
+          },
+          {
+            label: "中小企共通營運",
+            tag: "行政與網站基建",
+            title: "整理日常行政流程與低成本對外基建。",
+            desc: "涵蓋會計及一般小型公司單據與跨系統資料整理、跟進提醒，以及低 TCO 三語網站與企業電郵基礎建設。",
+            outcomeLabel: "實際營運成效",
+            outcome: "減少重複行政工時與平台鎖定成本，讓團隊專注核心業務。",
+          },
+          {
+            label: "Inbound 客源引擎",
+            tag: "免 Cold Call 獲客",
+            title: "建立主動吸客入口與前後成效追蹤。",
+            desc: "協助抗拒 Cold Call 的中小企建立清晰吸客入口與查詢分流跟進，並以 Before / After 指標檢視效率與轉化成效。",
+            outcomeLabel: "實際營運成效",
+            outcome: "提升查詢回應速度與線索跟進清晰度，成效有跡可循。",
+          },
+        ],
       },
-      solution: {
-        'zh-Hant':
-          '提供進出貨點數與實時庫位查詢、手機影相輔助辨識相似建材數量與位置、長期建築商統一查報價與存貨變動自動電郵通知，並配搭輕量庫存看板。',
-        'zh-Hans':
-          '提供进出货点数与实时库位查询、手机拍照辅助辨认相似建材数量与位置、长期建筑商统一查报价与存货变动自动邮件通知，并配搭轻量库存看板。',
-        en:
-          'Streamlines receiving and bin location lookup, photo-assisted identification for similar materials, unified contractor quote/stock visibility with automated email alerts, and a lightweight inventory view.',
+      process: {
+        eyebrow: "合作流程",
+        title: "由系統建置到 AI 落地的務實三步。",
+        steps: [
+          {
+            num: "01",
+            title: "營運診斷與梳理",
+            desc: "檢視您現有的網站、工具與日常營運瓶頸，坦誠評估最值得優先建置或自動化的環節。",
+          },
+          {
+            num: "02",
+            title: "快速建置與試點",
+            desc: "先建立穩固的基礎系統並疊加核心自動化功能，以明確指標快速驗證實際成效，拒絕冗長開發。",
+          },
+          {
+            num: "03",
+            title: "交接與穩定託管",
+            desc: "提供清晰操作文件與團隊上手指導，並可按需提供低成本 24/7 雲端託管與持續維護。",
+          },
+        ],
       },
-      aiRole: {
-        'zh-Hant':
-          '以 Vision / OCR 核對單據與貨位標籤，以 Image Recognition 輔助比對相似建材特徵回傳型號與庫位，並以 Workflow Automation 觸發報價與存貨變動通知。',
-        'zh-Hans':
-          '以 Vision / OCR 核对单据与货位标签，以 Image Recognition 辅助比对相似建材特征回传型号与库位，并以 Workflow Automation 触发报价与存货变动通知。',
-        en:
-          'Uses Vision/OCR for slips and bin labels, Image Recognition to assist matching similar SKUs with stock and bin locations, and Workflow Automation to send quote and stock-change emails.',
+      cta: {
+        eyebrow: "開始對話",
+        title: "準備好升級您的業務營運系統？",
+        desc: "歡迎直接發送電郵至 support@accurva.ca 交流您的業務流程與營運需求，探討最具性價比的系統與自動化方案。",
+        emailBtn: "直接發送電郵",
+        copyBtn: "複製電郵",
+        copied: "已複製 ✓",
       },
-      measurement: {
-        'zh-Hant':
-          '衡量點貨與查貨平均耗時、報價回覆速度、帳實誤差率與通知觸發量（無統一 SKU 之非標散貨先不納入自動誤差計算）。',
-        'zh-Hans':
-          '衡量点货与查货平均耗时、报价回复速度、账实误差率与通知触发量（无统一 SKU 之非标散货先不纳入自动误差计算）。',
-        en:
-          'Tracks receiving/lookup time, quote response speed, stock variance rate, and alert volume (unstandardized loose items without SKU codes are excluded from automated variance scoring).',
-      },
-      control: {
-        'zh-Hant':
-          '先統一 SKU 與庫位資料格式，以影相配搭編號作輔助核對並保留人工複核，避免重型系統改造成本與誤判風險。',
-        'zh-Hans':
-          '先统一 SKU 与库位资料格式，以拍照配搭编号作辅助核对并保留人工复核，避免重型系统改造成本与误判风险。',
-        en:
-          'Standardizes SKU and bin data first, pairs photo lookup with item/bin IDs, and keeps human verification to prevent false matches and heavy system overhead.',
+      footer: {
+        summary: "為加拿大 Calgary 中小企業提供務實、簡潔且可擴展的營運系統建置與 AI 自動化方案。",
+        rights: "版權所有。",
       },
     },
-    {
-      id: 'salon-dynamic-scheduling',
-      tag: {
-        'zh-Hant': '02 · 美容／髮廊與動態預約服務',
-        'zh-Hans': '02 · 美容／发廊与动态预约服务',
-        en: '02 · Salons & Dynamic Scheduling',
+    "zh-Hans": {
+      nav: { solutions: "核心方案", scenarios: "四大产业", process: "合作流程", cta: "联络评估" },
+      hero: {
+        badge: "Calgary · 企业运营系统与 AI 自动化",
+        title: "先建稳固系统，再叠加务实 AI。",
+        desc: "Accurva 专为 Calgary 中小企业打造现代化网站门面、中英双语 AI 助理与日常行政自动化——无需自建内部 IT 部门，亦无需复杂的企业级架构，助您以最低成本全面提升运营效率。",
+        primaryCta: "联络了解详情",
+        secondaryCta: "浏览核心方案",
+        trust: [
+          "扎根 Calgary · 创始人亲自交付",
+          "繁简中文及英文三语原生支持",
+          "低 TCO 容器架构 · 零平台绑定",
+        ],
       },
-      title: {
-        'zh-Hant': 'WhatsApp / Telegram 預約排期與師傅語音即日順延改期',
-        'zh-Hans': 'WhatsApp / Telegram 预约排期与师傅语音即日顺延改期',
-        en: 'WhatsApp/Telegram Booking & Same-Day Delay Rescheduling',
+      solutions: {
+        eyebrow: "核心方案",
+        title: "专为没有庞大 IT 团队的企业打造。",
+        desc: "大多数中小企业并不需要空泛的 AI 策略简报，而是需要清晰的运营系统与切实省时的自动化方案。",
+        cards: [
+          {
+            tag: "系统与门面",
+            title: "现代化网站建置与云端部署",
+            desc: "为缺乏官方网站或网站过时的企业，打造极速加载、支持中英双语与 SEO/AI 搜索优化的专业门面。采用可移植架构，未来可随时无缝迁移至独立服务器。",
+          },
+          {
+            tag: "客户服务",
+            title: "24/7 双语 AI 客服与预约管理",
+            desc: "全天候即时回应英文及中文查询，自动将对话转化为日历预约与排期跟进，大幅减少人工来回沟通与非营业时间的潜在客户流失。",
+          },
+          {
+            tag: "日常运营",
+            title: "行政流程与文件自动化",
+            desc: "从单据整理、表单资料撷取、报价与通知到跨工具数据同步，协助团队摆脱重复性行政文书，降低人手输入误差。",
+          },
+          {
+            tag: "低成本与可扩展",
+            title: "轻量化自建架构，完全由您掌控",
+            desc: "坚持以投资回报（ROI）与可量化成效为先，只在能实质省时或增收时建议导入。所有系统维持极低总持有成本（TCO），绝无平台锁定风险。",
+          },
+        ],
       },
-      problem: {
-        'zh-Hant':
-          '顧客透過網站或電話導向 WhatsApp / Telegram 預約（如染髮）需按工時夾期並發 SMS 確認；師傅忙於現場或臨時需順延（如加半個鐘）時，逐一通知與改期極耗時間。',
-        'zh-Hans':
-          '顾客透过网站或电话导向 WhatsApp / Telegram 预约（如染发）需按工时夹期并发 SMS 确认；师傅忙于现场或临时需顺延（如加半个钟）时，逐一通知与改期极耗时间。',
-        en:
-          'Booking services like coloring via WhatsApp or Telegram requires duration-aware slot matching and SMS confirmation; same-day delays (e.g., adding 30 minutes) create manual rescheduling bottlenecks.',
+      scenarios: {
+        eyebrow: "四大核心产业",
+        title: "聚焦高重复痛点与可复制场景。",
+        tabs: [
+          {
+            label: "货仓与建材批发",
+            tag: "B2B 物流与批发",
+            title: "加快点货库位查询、相似建材辨识与建商通知。",
+            desc: "协助货仓与建筑原材料批发处理进出货点数与库位查询、相似建材快速辨识查货，以及长期建筑商报价与存货变动通知流程。",
+            outcomeLabel: "实际运营成效",
+            outcome: "缩短盘点、查货与报价跟进时间，降低人工核对错漏。",
+          },
+          {
+            label: "美容与预约服务",
+            tag: "动态排期行业",
+            title: "简化对话预约排期与即日顺延改期跟进。",
+            desc: "支持 WhatsApp / Telegram 预约时段安排与确认通知，并协助师傅在即日时间调整时更快通知受影响客户及更新排程。",
+            outcomeLabel: "实际运营成效",
+            outcome: "减少人工反复对期时间，提升排期协调效率与客户体验。",
+          },
+          {
+            label: "中小企共通运营",
+            tag: "行政与网站基建",
+            title: "整理日常行政流程与低成本对外基建。",
+            desc: "涵盖会计及一般小型公司单据与跨系统资料整理、跟进提醒，以及低 TCO 三语网站与企业电邮基础设施。",
+            outcomeLabel: "实际运营成效",
+            outcome: "减少重复行政工时与平台锁定成本，让团队专注核心业务。",
+          },
+          {
+            label: "Inbound 客源引擎",
+            tag: "免 Cold Call 获客",
+            title: "建立主动吸客入口与前后成效追踪。",
+            desc: "协助抗拒 Cold Call 的中小企业建立清晰吸客入口与查询分流跟进，并以 Before / After 指标检视效率与转化成效。",
+            outcomeLabel: "实际运营成效",
+            outcome: "提升查询回应速度与线索跟进清晰度，成效有迹可循。",
+          },
+        ],
       },
-      solution: {
-        'zh-Hant':
-          '按服務時長比對師傅 Schedule 完成預約與 SMS 確認，同步更新師傅網頁／Dashboard 未來一週安排；師傅以 WhatsApp 語音或文字要求順延時，自動通知受影響客人、提議新時間（當日不合則另覓合適時段）並更新排程。',
-        'zh-Hans':
-          '按服务时长比对师傅 Schedule 完成预约与 SMS 确认，同步更新师傅网页／Dashboard 未来一周安排；师傅以 WhatsApp 语音或文字要求顺延时，自动通知受影响客人、提议新时间（当日不合则另觅合适时段）并更新排程。',
-        en:
-          'Matches service duration against stylist schedules, sends SMS confirmations, updates a weekly stylist dashboard, and handles stylist delay requests by notifying affected clients, proposing new slots, and updating the schedule.',
+      process: {
+        eyebrow: "合作流程",
+        title: "由系统建置到 AI 落地的务实三步。",
+        steps: [
+          {
+            num: "01",
+            title: "运营诊断与梳理",
+            desc: "检视您现有的网站、工具与日常运营瓶颈，坦诚评估最值得优先建置或自动化的环节。",
+          },
+          {
+            num: "02",
+            title: "快速建置与试点",
+            desc: "先建立稳固的基础系统并叠加核心自动化功能，以明确指标快速验证实际成效，拒绝冗长开发。",
+          },
+          {
+            num: "03",
+            title: "交接与稳定托管",
+            desc: "提供清晰操作文件与团队上手指导，并可按需提供低成本 24/7 云端托管与持续维护。",
+          },
+        ],
       },
-      aiRole: {
-        'zh-Hant':
-          '以 Conversational AI 解析預約需求與估算時長並比對空檔；以 Speech-to-Text 與 Intent 辨識拆解延遲指令，計算連鎖影響並協調改期更新。',
-        'zh-Hans':
-          '以 Conversational AI 解析预约需求与估算时长并比对空档；以 Speech-to-Text 与 Intent 辨识拆解延迟指令，计算连锁影响并协调改期更新。',
-        en:
-          'Uses Conversational AI to estimate duration and match open slots, and Speech-to-Text plus Intent detection to process stylist delay notes, resolve conflicts, and update bookings.',
+      cta: {
+        eyebrow: "开始对话",
+        title: "准备好升级您的业务运营系统？",
+        desc: "欢迎直接发送电邮至 support@accurva.ca 交流您的业务流程与运营需求，探讨最具性价比的系统与自动化方案。",
+        emailBtn: "直接发送电邮",
+        copyBtn: "复制电邮",
+        copied: "已复制 ✓",
       },
-      measurement: {
-        'zh-Hant':
-          '衡量預約確認回覆時間、師傅每日對期／改期協調耗時、改期保留率與排期空檔利用率（純 Walk-in 客流不納入改期指標）。',
-        'zh-Hans':
-          '衡量预约确认回复时间、师傅每日对期／改期协调耗时、改期保留率与排期空档利用率（纯 Walk-in 客流不纳入改期指标）。',
-        en:
-          'Measures booking confirmation speed, daily time spent coordinating delays, reschedule retention rate, and schedule utilization (walk-ins without appointments are excluded from delay metrics).',
-      },
-      control: {
-        'zh-Hant':
-          '預設服務緩衝時間與改期規則；遇客人拒絕新時段、多次改期或收費調整，立即轉交人手確認，避免全自動誤改。',
-        'zh-Hans':
-          '预设服务缓冲时间与改期规则；遇客人拒绝新时段、多次改期或收费调整，立即转交人手确认，避免全自动误改。',
-        en:
-          'Applies duration buffers and rescheduling rules, escalating declined slots, repeated changes, or fee adjustments to human staff for confirmation.',
-      },
-    },
-    {
-      id: 'smb-admin-web-foundation',
-      tag: {
-        'zh-Hant': '03 · 一般中小企共通營運、行政與網站基建',
-        'zh-Hans': '03 · 一般中小企业共通运营、行政与网站基建',
-        en: '03 · SMB Admin Ops & Web Foundation',
-      },
-      title: {
-        'zh-Hant': '單據流程自動化、營運效率小看板與低 TCO 三語網站基建',
-        'zh-Hans': '单据流程自动化、运营效率小看板与低 TCO 三语网站基建',
-        en: 'Admin Automation, Ops Dashboard & Low-TCO Web Foundation',
-      },
-      problem: {
-        'zh-Hant':
-          '一般中小企與會計／行政團隊日常花大量時間整理單據、跨系統抄寫、追收缺漏文件及跟進審批，同時需要低成本且可持續維護的三語網站與企業電郵基建。',
-        'zh-Hans':
-          '一般中小企业与会计／行政团队日常花大量时间整理单据、跨系统抄写、追收缺漏文件及跟进审批，同时需要低成本且可持续维护的三语网站与企业电邮基建。',
-        en:
-          'SMBs and accounting/admin teams spend heavy hours on document sorting, manual re-entry, missing-file follow-ups, and approvals, while needing low-cost, maintainable websites and business email.',
-      },
-      solution: {
-        'zh-Hant':
-          '自動化單據整理、跨系統同步、缺漏文件追問與審批提醒，提供營運效率小看板，並建置三語靜態網站與企業電郵驗證配置，降低長期擁有成本（TCO）。',
-        'zh-Hans':
-          '自动化单据整理、跨系统同步、缺漏文件追问与审批提醒，提供运营效率小看板，并建置三语静态网站与企业电邮验证配置，降低长期拥有成本（TCO）。',
-        en:
-          'Automates document organization, cross-system syncing, missing-document reminders, and approval alerts with an ops summary view, paired with low-TCO trilingual static sites and verified email setup.',
-      },
-      aiRole: {
-        'zh-Hant':
-          '以 LLM 與 OCR 擷取單據／電郵欄位並按規則分流寫入既有系統，同時輔助生成三語正式書面語文案、FAQ 與結構化資料。',
-        'zh-Hans':
-          '以 LLM 与 OCR 撷取单据／电邮栏位并按规则分流写入既有系统，同时辅助生成三语正式书面语文案、FAQ 与结构化资料。',
-        en:
-          'Uses LLM and OCR to extract fields from documents and emails for rule-based routing, while assisting with trilingual copy, FAQs, and structured data.',
-      },
-      measurement: {
-        'zh-Hant':
-          '衡量每單處理時間、每月節省行政工時、缺漏文件回收週期與抄寫錯誤率（純網站與電郵基建以部署速度、低 TCO 與送達穩定度驗收，不硬套營收轉化）。',
-        'zh-Hans':
-          '衡量每单处理时间、每月节省行政工时、缺漏文件回收周期与抄写错误率（纯网站与电邮基建以部署速度、低 TCO 与送达稳定度验收，不硬套营收转化）。',
-        en:
-          'Measures per-item processing time, monthly hours saved, missing-doc turnaround, and entry error reduction (static web/email infrastructure is evaluated on setup speed, low TCO, and deliverability rather than direct sales conversion).',
-      },
-      control: {
-        'zh-Hant':
-          '關鍵寫入與對外發信設人手審批（HITL）關卡，並依循加拿大私隱與通訊合規要求管理同意紀錄與資料存取。',
-        'zh-Hans':
-          '关键写入与对外发信设人手审批（HITL）关卡，并依循加拿大隐私与通讯合规要求管理同意纪录与资料存取。',
-        en:
-          'Enforces human-in-the-loop (HITL) approvals before writing records or sending external messages, aligned with Canadian privacy and electronic communication compliance.',
-      },
-    },
-    {
-      id: 'inbound-lead-engine',
-      tag: {
-        'zh-Hant': '04 · 免 Cold Call Inbound 客源引擎與成效量化',
-        'zh-Hans': '04 · 免 Cold Call Inbound 客源引擎与成效量化',
-        en: '04 · No-Cold-Call Inbound Lead Engine',
-      },
-      title: {
-        'zh-Hant': '主動吸客入口、線索分流與 Before / After 成效對比看板',
-        'zh-Hans': '主动吸客入口、线索分流与 Before / After 成效对比看板',
-        en: 'Inbound Capture Flows & Before/After ROI Tracking',
-      },
-      problem: {
-        'zh-Hant':
-          '抗拒 Cold Call 的 B2B 與專業服務中小企缺乏穩定主動吸客機制，查詢跟進慢易流失，且難以向管理層清楚交代推廣與自動化前後的實際成效。',
-        'zh-Hans':
-          '抗拒 Cold Call 的 B2B 与专业服务中小企业缺乏稳定主动吸客机制，查询跟进慢易流失，且难以向管理层清楚交代推广与自动化前后的实际成效。',
-        en:
-          'B2B and service SMBs avoiding cold calls often lack structured inbound capture, respond too slowly to inquiries, and struggle to prove before-and-after impact.',
-      },
-      solution: {
-        'zh-Hant':
-          '建立清晰對外門面與低門檻互動入口（查貨／報價／診斷／預約），串接自動分流與即時跟進，並提供 Before 與 After 成效對比看板。',
-        'zh-Hans':
-          '建立清晰对外门面与低门槛互动入口（查货／报价／诊断／预约），串接自动分流与即时跟进，并提供 Before 与 After 成效对比看板。',
-        en:
-          'Builds clear landing pages and low-friction inquiry/booking entry points with automated routing and follow-up, backed by a before-and-after performance dashboard.',
-      },
-      aiRole: {
-        'zh-Hant':
-          '協助梳理目標客群痛點內容與結構化知識庫，自動分類查詢意圖、草擬回覆與跟進提醒，並彙整前後數據對比摘要。',
-        'zh-Hans':
-          '协助梳理目标客群痛点内容与结构化知识库，自动分类查询意图、草拟回复与跟进提醒，并汇整前后数据对比摘要。',
-        en:
-          'Structures pain-point content and FAQs, classifies inquiry intent, drafts replies and follow-up reminders, and compiles before-and-after metric summaries.',
-      },
-      measurement: {
-        'zh-Hant':
-          '先鎖定 30–90 天基線，追蹤首次回覆速度（Speed to Lead）、節省工時、來源標記（UTM／入口）、Qualified Lead 數量與成交轉化（無歷史數據則以首 30 天建基線）。',
-        'zh-Hans':
-          '先锁定 30–90 天基线，追踪首次回复速度（Speed to Lead）、节省工时、来源标记（UTM／入口）、Qualified Lead 数量与成交转化（无历史数据则以首 30 天建基线）。',
-        en:
-          'Establishes a 30–90 day baseline (or first 30 days if new) and tracks speed to lead, hours saved, source tags, qualified leads, and conversion outcomes.',
-      },
-      control: {
-        'zh-Hant':
-          '明確區分有效查詢（Qualified Lead）與無效噪音，分開看「過程效率」與「結果轉化」並按進件批次跟進，避免受長成交週期誤判。',
-        'zh-Hans':
-          '明确区分有效查询（Qualified Lead）与无效噪音，分开看「过程效率」与「结果转化」并按进件批次跟进，避免受长成交周期误判。',
-        en:
-          'Defines clear qualified-lead criteria, separates process efficiency from revenue conversion, and tracks cohorts over time to account for B2B sales cycles.',
+      footer: {
+        summary: "为加拿大 Calgary 中小企业提供务实、简洁且可扩展的运营系统建置与 AI 自动化方案。",
+        rights: "版权所有。",
       },
     },
-  ],
-  excludedSectorsNote: {
-    'zh-Hant':
-      '已正式排除餐飲、一般個人零售、地產經紀、牙醫診所及一般 Handy 維修工程，集中資源於高重複痛點與低 TCO 可複製場景。',
-    'zh-Hans':
-      '已正式排除餐饮、一般个人零售、地产经纪、牙医诊所及一般 Handy 维修工程，集中资源于高重复痛点与低 TCO 可复制场景。',
-    en:
-      'Dining, general retail, real estate brokerage, dentistry, and general handy work are excluded so execution stays focused on high-friction, repeatable SMB workflows.',
-  },
-  processSteps: [
-    {
-      step: '01',
-      title: {
-        'zh-Hant': '營運診斷與基線梳理',
-        'zh-Hans': '运营诊断与基线梳理',
-        en: 'Workflow Audit & Baseline',
+    en: {
+      nav: { solutions: "Solutions", scenarios: "4 Industries", process: "Process", cta: "Contact" },
+      hero: {
+        badge: "Calgary · Business Systems & AI Automation",
+        title: "Reliable systems first, practical AI second.",
+        desc: "Accurva builds modern websites, bilingual AI assistants, and everyday workflow automation for Calgary SMBs—without requiring an internal IT department or heavy enterprise overhead.",
+        primaryCta: "Get in Touch",
+        secondaryCta: "Explore Solutions",
+        trust: [
+          "Based in Calgary · Direct Founder Delivery",
+          "Traditional, Simplified & English Support",
+          "Low-TCO Architecture · Zero Lock-In",
+        ],
       },
-      desc: {
-        'zh-Hant': '盤點現有流程、資料格式與前後衡量基線，鎖定高回報且低 TCO 的切入點。',
-        'zh-Hans': '盘点现有流程、资料格式与前后衡量基线，锁定高回报且低 TCO 的切入点。',
-        en: 'Map current workflows, data hygiene, and baseline metrics to target high-impact, low-TCO wins.',
+      solutions: {
+        eyebrow: "Core Solutions",
+        title: "Built for teams without a dedicated IT department.",
+        desc: "Most SMBs do not need abstract AI slide decks—they need practical operational systems and time-saving automation.",
+        cards: [
+          {
+            tag: "Web & Hosting",
+            title: "Modern Websites & Cloud Deployment",
+            desc: "Fast, responsive websites with bilingual/trilingual readiness and search visibility for businesses starting from scratch or replacing outdated pages, with portable deployment.",
+          },
+          {
+            tag: "Client Engagement",
+            title: "24/7 AI Inquiries & Scheduling Flow",
+            desc: "Respond to customer inquiries around the clock and streamline appointment scheduling and follow-ups without manual back-and-forth.",
+          },
+          {
+            tag: "Operations",
+            title: "Workflow & Document Automation",
+            desc: "Automate document sorting, data extraction, quote/stock notifications, and cross-tool updates to cut repetitive manual entry.",
+          },
+          {
+            tag: "Low TCO & Control",
+            title: "Lean Architecture, Full Ownership",
+            desc: "Focused on practical ROI and measurable before-and-after impact with low total cost of ownership and zero vendor lock-in.",
+          },
+        ],
       },
-    },
-    {
-      step: '02',
-      title: {
-        'zh-Hant': '快速建置與風控試點',
-        'zh-Hans': '快速建置与风控试点',
-        en: 'Rapid Build & Controlled Pilot',
+      scenarios: {
+        eyebrow: "Four Core Industries",
+        title: "Focused on high-friction, repeatable workflows.",
+        tabs: [
+          {
+            label: "Warehouse & Materials",
+            tag: "B2B Logistics & Wholesale",
+            title: "Faster stock/bin lookups, visual material checks & contractor alerts.",
+            desc: "Supports receiving counts and bin lookups, photo-assisted lookup for similar building materials, and contractor quote and stock-change notifications.",
+            outcomeLabel: "Operational Impact",
+            outcome: "Faster inventory lookups and quote follow-ups with fewer manual discrepancies.",
+          },
+          {
+            label: "Salons & Bookings",
+            tag: "Dynamic Scheduling",
+            title: "Streamlined appointment booking & same-day delay updates.",
+            desc: "Supports WhatsApp/Telegram booking flows and helps stylists notify affected clients and update schedules when appointments shift.",
+            outcomeLabel: "Operational Impact",
+            outcome: "Less time spent coordinating schedule changes and smoother client updates.",
+          },
+          {
+            label: "SMB Admin & Web",
+            tag: "Ops & Web Foundation",
+            title: "Cleaner daily operations and low-cost web/email setup.",
+            desc: "Covers document and cross-system workflow support for accounting and small businesses, plus low-TCO trilingual websites and business email.",
+            outcomeLabel: "Operational Impact",
+            outcome: "Reduced repetitive admin hours and lower ongoing software lock-in.",
+          },
+          {
+            label: "Inbound Lead Engine",
+            tag: "No-Cold-Call Growth",
+            title: "Structured inbound capture & before/after tracking.",
+            desc: "Helps SMBs avoiding cold calls build clear inquiry entry points and routing, tracked against before-and-after efficiency and lead metrics.",
+            outcomeLabel: "Operational Impact",
+            outcome: "Faster inquiry response and clearer visibility into lead flow and outcomes.",
+          },
+        ],
       },
-      desc: {
-        'zh-Hant': '部署標準化工作流、AI 輔助模組與人工審批（HITL）關卡，於真實場景驗證。',
-        'zh-Hans': '部署标准化工作流、AI 辅助模块与人工审批（HITL）关卡，于真实场景验证。',
-        en: 'Deploy standardized automations, AI helpers, and HITL checkpoints in real operational testing.',
+      process: {
+        eyebrow: "How We Work",
+        title: "Three practical steps from system setup to AI adoption.",
+        steps: [
+          {
+            num: "01",
+            title: "Workflow Audit",
+            desc: "Review your current tools, website, and bottlenecks to identify where practical setup or automation delivers real value.",
+          },
+          {
+            num: "02",
+            title: "Focused Build & Pilot",
+            desc: "Establish solid foundations first and layer targeted automation with clear checkpoints rather than over-engineering.",
+          },
+          {
+            num: "03",
+            title: "Handover & Support",
+            desc: "Provide clear documentation and optional low-cost 24/7 hosting and ongoing maintenance as your needs grow.",
+          },
+        ],
       },
-    },
-    {
-      step: '03',
-      title: {
-        'zh-Hant': '成效量化與穩定交接',
-        'zh-Hans': '成效量化与稳定交接',
-        en: 'ROI Tracking & Handover',
+      cta: {
+        eyebrow: "Start a Conversation",
+        title: "Ready to streamline your business operations?",
+        desc: "Send an email to support@accurva.ca with your current workflows and goals to discuss a practical, low-TCO setup.",
+        emailBtn: "Send Email",
+        copyBtn: "Copy Email",
+        copied: "Copied ✓",
       },
-      desc: {
-        'zh-Hant': '透過 Before / After 指標檢視效率與成效，提供清晰文件與可擴展託管方案。',
-        'zh-Hans': '透过 Before / After 指标检视效率与成效，提供清晰文件与可扩展托管方案。',
-        en: 'Review before-and-after efficiency and outcomes with clear documentation and scalable hosting.',
+      footer: {
+        summary: "Practical, maintainable business systems and AI automation for SMBs in Calgary, Alberta.",
+        rights: "All rights reserved.",
       },
-    },
-  ],
-  cta: {
-    title: {
-      'zh-Hant': '準備好梳理你的營運流程與自動化方案？',
-      'zh-Hans': '准备好梳理你的运营流程与自动化方案？',
-      en: 'Ready to Streamline Your Operations?',
-    },
-    subtitle: {
-      'zh-Hant':
-        '歡迎直接寄信至 support@accurva.ca，說明你的業務流程、痛點與目標，安排務實評估。',
-      'zh-Hans':
-        '欢迎直接寄信至 support@accurva.ca，说明你的业务流程、痛点与目标，安排务实评估。',
-      en:
-        'Email support@accurva.ca with your workflows, bottlenecks, and goals to start a practical assessment.',
-    },
-    copyButton: {
-      'zh-Hant': '複製聯絡電郵',
-      'zh-Hans': '复制联络电邮',
-      en: 'Copy Email Address',
-    },
-    copiedText: {
-      'zh-Hant': '已複製 support@accurva.ca',
-      'zh-Hans': '已复制 support@accurva.ca',
-      en: 'Copied support@accurva.ca',
-    },
-    emailButton: {
-      'zh-Hant': '立即寄送電郵',
-      'zh-Hans': '立即寄送电邮',
-      en: 'Send Email Now',
-    },
-  },
-  footer: {
-    copyright: {
-      'zh-Hant': '© 2026 Accurva Consulting Inc. 版權所有。',
-      'zh-Hans': '© 2026 Accurva Consulting Inc. 版权所有。',
-      en: '© 2026 Accurva Consulting Inc. All rights reserved.',
-    },
-    note: {
-      'zh-Hant': '加拿大 卡加利 · 三語 Config-Driven 架構 · 聯絡電郵：support@accurva.ca',
-      'zh-Hans': '加拿大 卡尔加里 · 三语 Config-Driven 架构 · 联络电邮：support@accurva.ca',
-      en: 'Calgary, Canada · Trilingual Config-Driven Architecture · support@accurva.ca',
     },
   },
 };
