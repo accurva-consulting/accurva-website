@@ -284,7 +284,7 @@ export const siteConfig = {
     en: {
       nav: {
         solutions: "Capabilities",
-        scenarios: "Core Solutions",
+        scenarios: "Major Core Solutions",
         process: "Process",
         cta: "Contact",
       },
